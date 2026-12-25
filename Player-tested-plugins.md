@@ -1,6 +1,6 @@
 # Player-tested plugins
 
-These 78 plugins were used by real client connections on Sugarcane's Canvas branch. Each result covers only the version, Minecraft version and features listed. A plugin that is not listed has not had this kind of test, which does not mean it fails.
+These 86 plugins were used by real client connections on Sugarcane's Canvas branch. Each result covers only the version, Minecraft version and features listed. A plugin that is not listed has not had this kind of test, which does not mean it fails.
 
 Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.4.1`. No download has been published for them yet.
 
@@ -8,7 +8,10 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 
 - **Do not use BattlePass 1.3.0 (ResistanceCore) on builds from before 24 December 2026**, up to commit `a8b462c861`. Players can claim the same reward again and again there. It is fixed in the source.
 - On those same builds, `Bukkit.broadcast` reaches only the console, and the logout command of CombatLog 1.21 is refused.
+- **LuckPerms with its default settings can stop the whole server** on 26.4.1 builds up to commit `fd9a46ec87`, as soon as an operator joins. It is fixed in the source. On older builds, set `register-command-list-data: false` in the LuckPerms config.
+- HeadDatabase, Kingdoms, NotBounties, UltimateAutoRestart and UltraCosmetics pets need the fixes made after that commit.
 - **PlayerAuctions 3.1.0 (MinekartaStudio)** does not start on 26.4.1, on Paper either.
+- Canvas does not call `PlayerTeleportEvent` for most teleports, including `/tp`. Plugins that wait for it may react late or not at all.
 - **BetterTeams and Multiverse-Core** were not tested again after the newest changes. Problems caused by those changes are not ruled out.
 
 ## Results
@@ -51,12 +54,16 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | GPAccruals | 1.1 | 26.4.1 | Sugarcane | With GriefPrevention 16.18.8. Active, idle, capped, cancelled and saved claim blocks were checked for two players far apart. |
 | GriefPrevention | 16.18.8 | 26.4 | Sugarcane | Claiming, listing, protection inside a claim and mining outside it worked across a restart. |
 | GrimAC | 2.3.74 | 26.3 | Its own | Both players were registered with the right checks. Cheat detection untested. Does not start on 26.4. |
+| HeadDatabase | 4.24.0 | 26.4.1 | Its own | The menu, a search, taking a head and a console gift worked for two players in different regions. Tested with made-up heads, so the online head list is untested. |
 | HMCCosmetics | 2.9.3 | 26.3 | Sugarcane | Assembled locally with HibiscusCommons 0.9.4, so the sold jar is untested. Two hats could be worn, saved and removed. Wardrobes, reload and viewers in other regions untested. |
+| InteractionVisualizer | 2026.1.6.0 | 26.4.1 | Its own | Two players saw the display above a furnace, and a distant player did not. After a teleport, displays appear once the player walks into another chunk. |
+| InteractiveChat | 2026.1.4.0 | 26.4.1 | Its own | With ProtocolLib, PlaceholderAPI, VaultUnlocked and LuckPerms. A shared item and a shared inventory opened for a player in another region. |
 | InventoryRollbackPlus | 1.8.6 | 26.4 | Sugarcane | Backup and restore from the menu worked for an inventory, a worn helmet and an ender chest. MySQL and the other buttons untested. |
 | InvSeePlusPlus | 0.31.25 | 26.4 | Sugarcane | Inventory and ender chest windows opened for the viewer only. Editing offline players untested. |
 | InvSeePlusPlus_Clear | 0.31.25 | 26.4 | Its own | Clearing one item type worked and survived a restart. For ender chests, only the reply was checked. |
 | InvSeePlusPlus_Give | 0.31.25 | 26.4 | Its own | Giving items worked. For ender chests, only the reply was checked. |
 | ItemJoin | 6.1.9-RELEASE-b1154 | 26.3 | Its own | All default items loaded beside AuraSkills. Item animations do not work on 26.4.1. |
+| Kingdoms | 1.17.28 | 26.4.1 | Its own | This exact build only. Creating two kingdoms at once, land protection and `/k home` across regions worked. Turrets, invasions and structures untested. It does not start on plain Paper 26.4.1. |
 | LibsDisguises | 26.12.15 | 26.4.1 | Its own | Build 1858, free and premium, and free build 1860. Another player saw the disguise, and clearing it worked. Self-view after long teleports untested. |
 | LifeStealZ | 2.21.1 | 26.4.1 | Sugarcane | Withdrawing and using hearts, dying to a player, `/hearts` and saved data worked. Only melee kills in one region were tested. |
 | LiteBans | 2.19.0 | 26.4.1 | Its own | With its H2 library already downloaded. Kicks, temporary bans, refused logins and unbans worked. Proxies, natural expiry and external databases untested. |
@@ -65,8 +72,10 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | MendingBeGone | 1.3.2 | 26.4.1 | Its own | Opening an inventory replaced Mending with Unbreaking III and kept the other enchantments. Villager trades untested. |
 | Minepacks | 2.5.9.1-T20261001205004 | 26.3 | Its own | Items stored by clicking survived reopening and a restart. It disables itself on 26.4.1. |
 | Multiverse-Core | 5.8.1 | 26.4.1 | Sugarcane | Creating a flat world, refusing it without permission, and a saved Nether spawn worked. EssentialsX handled the travel. Not retested on the newest changes. |
+| NotBounties | 1.22.38 | 26.4.1 | Its own | This exact build only, with a Vault economy. Each bounty was charged once and paid out once, also after a restart. Item payments untested. **Do not use 1.22.8**, which could take payment without setting a bounty. |
 | OldCombatMechanics | 2.8.1 | 26.3 | Sugarcane | Sword blocking reduced damage as configured on both starts. On 26.4 it falls back to a simpler blocking mode, and combat is untested there. |
 | OpenInv | 5.3.5 | 26.3 | Its own | Moving items in an online player's inventory worked when both players were in the same region. It reports 26.4 as unsupported. |
+| Oraxen | 1.222.1 | 26.4.1 | Its own | The item menu, giving a custom block, placing it and keeping it after a restart worked. Sending its resource pack is untested. |
 | osNewbie | 1.9.6 | 26.4.1 | Its own | The build by Origin Studios. Protection blocked attacks and falls, players could opt out, and the remaining time survived a restart. SQLite only. |
 | packetevents | 2.15.2+4c03c4a6-SNAPSHOT | 26.4.1 | Its own | The 2.15.2 snapshot recognizes 26.4.1. Version 2.15.1 reports the wrong version. |
 | Parties | 3.2.9 | 26.4.1 | Sugarcane | With its libraries already downloaded. Creating, inviting, accepting, party chat and saving worked. |
@@ -89,6 +98,8 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | Skript | 2.17.2 | 26.4 | Sugarcane | A script replied and gave items to two players in different regions. |
 | skript-placeholders | 1.7.1 | 26.4.1 | Sugarcane | With Skript 2.17.2 and PlaceholderAPI 2.12.3. Two players in different regions resolved each other's names. |
 | TradePro | 2.4 | 26.4, 26.4.1 | Sugarcane | Trading, cancelling and a restart worked for two players in the same region. Trading across regions untested. |
+| UltimateAutoRestart | 2026.11 | 26.4.1 | Its own | The countdown reached both players, and the start script ran once per restart. |
+| UltraCosmetics | 3.17-DEV-b3 | 26.4.1 | Its own | This exact build only, with LibsDisguises, PacketEvents and VaultUnlocked. A pet followed its owner across regions and worlds. Another player saw a morph start and end. Other cosmetics untested. |
 | Vault | 1.7.3-b131 | 26.4.1 | Sugarcane | With LuckPerms and EssentialsX. Permissions, prefixes, deposits and withdrawals worked, and balances survived a restart. |
 | ViaBackwards | 5.13.2 | 26.4.1 | Its own | With ViaVersion 5.13.2. Clients on 26.3 and 26.4.1 joined, and each got its own command replies. |
 | ViaVersion | 5.13.2 | 26.4.1 | Its own | With ViaBackwards 5.13.2. Clients on 26.3 and 26.4.1 joined, and each got its own command replies. |
