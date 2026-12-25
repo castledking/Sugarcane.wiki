@@ -1,6 +1,6 @@
 # Canvas compatibility
 
-This page describes the `canvas/26.4.1` branch as of 24 December 2026. The newest fixes are in the source, and no download has been published for them yet.
+This page describes the `canvas/26.4.1` branch as of 25 December 2026. The newest fixes are in the source, and no download has been published for them yet.
 
 Canvas splits the server into regions that tick on different threads. A player, entity, block or chunk may only be touched by the region that owns it. Most Bukkit plugins were written for one main thread. Sugarcane works out who owns each piece of work and runs it there. When it cannot tell, it refuses the work and says so in the console.
 
@@ -54,6 +54,12 @@ What to do:
 4. [Open an issue](https://github.com/castledking/Sugarcane/issues) with the plugin version and the full error, including the stack trace.
 
 A refused operation did not happen. The rest of that command or task may not have run either, so check rewards and payments before you use the plugin on a live server.
+
+## A list of what was refused
+
+`/sugarcane doctor` lists plugins that did not load and the work Sugarcane refused since the server started, with the reason and how often it happened. Thread check errors from Canvas itself are not in it, so look for those in the console. `/sugarcane doctor export` writes the report to a file without player names, addresses or coordinates, so you can attach it to an issue.
+
+The command is in `canvas/26.4.1` builds made after commit `954add8759`.
 
 ## Settings
 
