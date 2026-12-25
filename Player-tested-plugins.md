@@ -2,14 +2,15 @@
 
 These 86 plugins were used by real client connections on Sugarcane's Canvas branch. Each result covers only the version, Minecraft version and features listed. A plugin that is not listed has not had this kind of test, which does not mean it fails.
 
-Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.4.1`. No download has been published for them yet.
+Last updated 25 December 2026. The fixes are in the source of `canvas/26.4.1`, and some are also in `canvas/26.4`. No download has been published for them yet.
 
 ## Known problems
 
 - **Do not use BattlePass 1.3.0 (ResistanceCore) on builds from before 24 December 2026**, up to commit `a8b462c861`. Players can claim the same reward again and again there. It is fixed in the source.
 - On those same builds, `Bukkit.broadcast` reaches only the console, and the logout command of CombatLog 1.21 is refused.
-- **LuckPerms with its default settings can stop the whole server** on 26.4.1 builds up to commit `fd9a46ec87`, as soon as an operator joins. It is fixed in the source. On older builds, set `register-command-list-data: false` in the LuckPerms config.
-- HeadDatabase, Kingdoms, NotBounties, UltimateAutoRestart and UltraCosmetics pets need the fixes made after that commit.
+- **LuckPerms with its default settings can stop the whole server** as soon as an operator joins. This affects 26.4.1 builds up to commit `fd9a46ec87` and 26.4 builds up to `40f1497066`. It is fixed in the source. On older builds, set `register-command-list-data: false` in the LuckPerms config.
+- **AdvancedBan 2.3.0** does not kick online players who are banned from the console on 26.4.1 builds from `883b84110f` to `f33d564d1f`. The ban itself is saved. It is fixed in the source. On those builds, kick the player as well.
+- HeadDatabase, Kingdoms, NotBounties, UltimateAutoRestart and UltraCosmetics pets need the 26.4.1 fixes made after `fd9a46ec87`.
 - **PlayerAuctions 3.1.0 (MinekartaStudio)** does not start on 26.4.1, on Paper either.
 - Canvas does not call `PlayerTeleportEvent` for most teleports, including `/tp`. Plugins that wait for it may react late or not at all.
 - **BetterTeams and Multiverse-Core** were not tested again after the newest changes. Problems caused by those changes are not ruled out.
@@ -20,7 +21,7 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 
 | Plugin | Version | Minecraft | Canvas support | What was checked, and limits |
 | --- | --- | --- | --- | --- |
-| AdvancedBan | 2.3.0 | 26.4 | Sugarcane | Kicking, a refused login, a ban that survived a restart, and rejoining after an unban worked. The other player was unaffected. |
+| AdvancedBan | 2.3.0 | 26.4, 26.4.1 | Sugarcane | This exact build only. Bans from the console and from a player in another region kicked the target at once. The refused login, the ban after a restart and rejoining after an unban worked. The other player was unaffected. See the known problem above for older builds. |
 | Anti-Silverfish-Farm | 1.0 | 26.4.1 | Sugarcane | Silverfish from infested blocks were stopped in two regions, and ordinary silverfish stayed. The reload command worked. |
 | AuraSkills | 2.4.2 | 26.3, 26.4, 26.4.1 | Its own | Two players opened the full /skills menu many times on every version. Needs the [`bridge.auraskills-fill` setting](https://github.com/castledking/Sugarcane/blob/canvas/26.4.1/dev/compat/README.md). NBT features untested. |
 | AuthMe | 6.0.1-b2770 | 26.4.1 | Its own | Registering, logging in again, logging out and restrictions on guests worked. Local database only. GeoIP and premium logins untested. |
@@ -33,13 +34,13 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | ChatBubbles | 1.21.0.a.1 | 26.4.1 | Sugarcane | The build by TheTealViper, with the DecentHolograms 2.10.3 snapshot 4c03c4a. Nearby players saw a bubble, and a player in another region did not. Players need its permissions by default. |
 | ChatColor2 | 1.14.2 | 26.4.1 | Sugarcane | RGB and named chat colors reached both players before and after a restart. SQL and the menu untested. |
 | ChatControl | 5.9.6 | 26.4.1 | Sugarcane | The free 5.9.6 with ProtocolLib 5.5.0-SNAPSHOT. Formatting, duplicate refusal and the movement check worked for unsigned chat. 12.3.0 does not work. |
-| Codex | 2.13.2 | 26.4 | Sugarcane | This exact build only. History menus, unlocks, the shipped 50 XP reward and a restart worked. Custom commands untested. |
+| Codex | 2.13.2 | 26.4, 26.4.1 | Sugarcane | This exact build only. History menus, unlocks, the shipped 50 XP reward and a restart worked. Custom commands untested. |
 | CoinsEngine | 2.7.0 | 26.4.1 | Sugarcane | Payments and saved balances worked for two ordinary players, and an overdraft was refused. Tested with nightcore 2.15.1 and VaultUnlocked 2.21.0. |
 | CombatLog | 1.21 | 26.4.1 | Sugarcane | The build by Nikey. Combat tags, timers, the logout command, its broadcast and the logout kill worked. A timer followed its player into another region. |
 | CombatLogX | 11.7.0.0.1357 | 26.4.1 | Its own | Both players saw combat timers end. Quitting while tagged killed the player once, and quitting afterwards was safe. Expansions untested. |
 | DecentHolograms | 2.10.1 | 26.4.1 | Sugarcane | This exact build only. Two players saw the text, lost it at range and could click it. NBT features unavailable. The separate 2.10.3 snapshot supports Folia itself. |
 | DeluxeMenus | 1.14.1-Release | 26.4, 26.4.1 | Sugarcane | This exact build only. Two players tested denied access, navigation, live placeholders, refresh, closing and reopening. Paid actions untested. |
-| DonutOrders | 1.0.3 | 26.4 | Sugarcane | Browsing only. Sorting, filters and personal orders worked for two players. Purchases, deliveries and payouts untested. |
+| DonutOrders | 1.0.3 | 26.4, 26.4.1 | Sugarcane | Browsing only. Sorting, filters and personal orders worked for two players. Purchases, deliveries and payouts untested. |
 | EasyCommandBlocker | 1.20.1 | 26.4.1 | Sugarcane | Blocking `/plugins` and `/bukkit:pl`, the bypass permission and the `/ver` kick worked. Its console commands are not supported in general. |
 | eco | 2026.50 | 26.3 | Its own | Saved skill and pet levels survived a restart. Does not start on 26.4. 26.4.1 untested. |
 | EcoJobs | 2026.50 | 26.3 | Its own | Both players got the full Jobs menu. Joining a job and pay untested. |
@@ -58,7 +59,7 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | HMCCosmetics | 2.9.3 | 26.3 | Sugarcane | Assembled locally with HibiscusCommons 0.9.4, so the sold jar is untested. Two hats could be worn, saved and removed. Wardrobes, reload and viewers in other regions untested. |
 | InteractionVisualizer | 2026.1.6.0 | 26.4.1 | Its own | Two players saw the display above a furnace, and a distant player did not. After a teleport, displays appear once the player walks into another chunk. |
 | InteractiveChat | 2026.1.4.0 | 26.4.1 | Its own | With ProtocolLib, PlaceholderAPI, VaultUnlocked and LuckPerms. A shared item and a shared inventory opened for a player in another region. |
-| InventoryRollbackPlus | 1.8.6 | 26.4 | Sugarcane | Backup and restore from the menu worked for an inventory, a worn helmet and an ender chest. MySQL and the other buttons untested. |
+| InventoryRollbackPlus | 1.8.6 | 26.4, 26.4.1 | Sugarcane | Backup and restore from the menu worked for an inventory, a worn helmet and an ender chest. MySQL and the other buttons untested. |
 | InvSeePlusPlus | 0.31.25 | 26.4 | Sugarcane | Inventory and ender chest windows opened for the viewer only. Editing offline players untested. |
 | InvSeePlusPlus_Clear | 0.31.25 | 26.4 | Its own | Clearing one item type worked and survived a restart. For ender chests, only the reply was checked. |
 | InvSeePlusPlus_Give | 0.31.25 | 26.4 | Its own | Giving items worked. For ender chests, only the reply was checked. |
@@ -82,7 +83,7 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | PetTeleport_Improved | 1.0.0 | 26.4.1 | Sugarcane | `/callpet` across regions and pets following between worlds worked. Sitting pets and other players' pets stayed put. Loaded pets only. |
 | PlaceholderAPI | 2.12.3 | 26.4.1 | Its own | Two players in different regions resolved placeholders for themselves and each other. Cloud downloads untested. |
 | Plan | 5.9 build 3945 | 26.4.1 | Its own | Sessions were saved correctly across two starts. Geolocation and update checks were off. The web page is untested. |
-| PlayerKits2 | 1.25.2 | 26.4 | Sugarcane | Two players claimed a kit from the menu, and the cooldown held through repeat clicks and a restart. Local storage only. |
+| PlayerKits2 | 1.25.2 | 26.4, 26.4.1 | Sugarcane | Two players claimed a kit from the menu, and the cooldown held through repeat clicks and a restart. Local storage only. |
 | PlayerPoints | 3.3.5 | 26.4 | Its own | Giving points and paying a player in another region worked, and balances survived a restart. |
 | PlayerWarps | 2.1 | 26.4.1 | Sugarcane | The build by Mamtak. Command, menu and search teleports arrived across regions. Another player could not rename a warp. |
 | PlayTimeManager | 4.0.0 | 26.4.1 | Sugarcane | Playtime for two players in different regions was counted, and it was saved across quits and a restart. |
@@ -90,7 +91,7 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | PrimeSeller | 3.0.1 | 26.4.1 | Sugarcane | Built from the public source. Manual and automatic sales paid the right player. |
 | PrimeSeller-Fork | 2.1.2 | 26.4.1 | Sugarcane | A separate community fork. Manual and automatic sales worked with fixed, unlimited stock. Needs nightcore 2.15.1. |
 | PurpurBars | 4.0.0 | 26.4.1 | Its own | The menu opened and `/tpsbar` showed and removed its bar. The accuracy of the numbers is untested. |
-| ResourcePackManager | 2.4.6 | 26.4.1 | Sugarcane | Player-tested with limits. See [ResourcePackManager](ResourcePackManager). |
+| ResourcePackManager | 2.4.6 | 26.4, 26.4.1 | Sugarcane | Player-tested with limits. See [ResourcePackManager](ResourcePackManager). |
 | RocketPlaceholders | 2.4 | 26.4.1 | Its own | With its libraries already downloaded. Two placeholders that depend on permissions worked before and after a restart. |
 | RoseLoot | 1.4.4-SNAPSHOT | 26.4.1 | Its own | One custom loot table worked across a restart. Do not enable the bundled examples. Version 1.4.3 crashed while converting them. |
 | SetModelData | 1.0.0 | 26.4.1 | Sugarcane | An operator set a model number on a held item. An ordinary player was refused. |

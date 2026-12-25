@@ -1,6 +1,6 @@
 # ResourcePackManager on Canvas
 
-**ResourcePackManager 2.4.6 is player-tested on `canvas/26.4.1`, with the limits below.** The support is in the source. No download has been published for it yet.
+**ResourcePackManager 2.4.6 is player-tested on `canvas/26.4.1` and `canvas/26.4`, with the limits below.** The support is in the source. No download has been published for it yet.
 
 Two players in different regions received the pack when they joined, after a reload, after a failed download, after rejoining and after a restart. The plugin's own web server sent the pack.
 
@@ -9,6 +9,7 @@ Two players in different regions received the pack when they joined, after a rel
 | Building the pack and sending it from the plugin's own web server | Tested |
 | Changelog notices | Off. They would edit data that player regions also edit. |
 | Built-in updater and plugin hot swap | Refused. Replace the jar while the server is stopped. |
+| `/logify` | The command and its reply work on 26.4.1. The upload itself is untested. Refused on 26.4. |
 | External hosting | Untested |
 | Geyser | Untested |
 | Integrations with other plugins | Untested |
