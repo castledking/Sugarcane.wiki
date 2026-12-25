@@ -1,0 +1,68 @@
+# Canvas compatibility
+
+This page describes the `canvas/26.4.1` branch as of 24 December 2026. The newest fixes are in the source, and no download has been published for them yet.
+
+Canvas splits the server into regions that tick on different threads. A player, entity, block or chunk may only be touched by the region that owns it. Most Bukkit plugins were written for one main thread. Sugarcane works out who owns each piece of work and runs it there. When it cannot tell, it refuses the work and says so in the console.
+
+## What is routed for you
+
+| Work started from | Runs on |
+| --- | --- |
+| A player's command, event or menu click | That player's owner. It follows the player through teleports and stops when they leave. |
+| An event about an entity | That entity's owner |
+| A command block, or an event about a block or chunk | The region that owns that location |
+| The console, RCON, plugin startup or a global event | The global region |
+| An asynchronous Bukkit task | A background thread |
+
+Tasks a plugin starts with the Bukkit scheduler inherit the owner of the code that started them. This includes delayed and repeating tasks, nested commands, and commands that a command framework adds straight to the command map.
+
+The global region does not own players, entities, inventories or chunks. Sugarcane therefore never sends unknown work there as a fallback.
+
+## What is refused
+
+| Work | Why |
+| --- | --- |
+| A background task that asks for a main-thread task | The server no longer knows whose data the result is about |
+| `callSyncMethod` | It waits for another thread, which can lock up a region |
+| Touching a player, entity or block in another region | Another thread is using it |
+
+A few exact plugin builds have been reviewed and get extra support for one of these cases. Sugarcane recognizes them by the contents of the jar and turns the support on by itself. An edited or different version does not get it.
+
+## Reading a refusal
+
+Console messages from Sugarcane start with `[SugarcaneLegacy]`. Touching something in another region is caught by Canvas itself, which prints its own thread check error. A Sugarcane refusal looks like this:
+
+```
+[SugarcaneLegacy] ExamplePlugin <operation> owner=<owner> thread=<thread> denied (<reason>). Use an explicit Folia scheduler for the target.
+```
+
+- `owner` is who the server thinks the work belongs to. `unknown` means it could not tell.
+- The text in brackets is the reason.
+
+What to do:
+
+1. Look for a version of the plugin that supports Folia or Canvas.
+2. Check [Player-tested plugins](Player-tested-plugins). Some plugins need a setting or an exact build.
+3. Plugin authors: use the player's or entity's scheduler for work on that player or entity, and the region scheduler for work on a location. Use the global scheduler only for work that touches neither.
+4. [Open an issue](https://github.com/castledking/Sugarcane/issues) with the plugin version and the full error, including the stack trace.
+
+A refused operation did not happen. The rest of that command or task may not have run either, so check rewards and payments before you use the plugin on a live server.
+
+## Settings
+
+Eligible Bukkit plugins are let in automatically. The startup log names each one. You can change this in `config/sugarcane-legacy.properties`, then restart:
+
+```properties
+# Block one plugin
+ExamplePlugin=deny
+# Block every Bukkit plugin that has no rule of its own, including reviewed builds
+admission.default=strict
+```
+
+Plugins that already support Folia or Canvas normally skip this layer. Some replace server internals and need their own update for each Minecraft version.
+
+## More detail
+
+- [Compatibility reference](https://github.com/castledking/Sugarcane/blob/canvas/26.4.1/dev/legacy/README.md)
+- [Test descriptions](https://github.com/castledking/Sugarcane/blob/canvas/26.4.1/dev/compat/README.md)
+- [Changes and known problems](https://github.com/castledking/Sugarcane/blob/canvas/26.4.1/docs/release-notes/canvas-26.4.1.md)
