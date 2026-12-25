@@ -65,7 +65,7 @@ Last updated 25 December 2026. The fixes are in the source of `canvas/26.4.1`, a
 | InvSeePlusPlus_Give | 0.31.25 | 26.4 | Its own | Giving items worked. For ender chests, only the reply was checked. |
 | ItemJoin | 6.1.9-RELEASE-b1154 | 26.3 | Its own | All default items loaded beside AuraSkills. Item animations do not work on 26.4.1. |
 | Kingdoms | 1.17.28 | 26.4.1 | Its own | This exact build only. Creating two kingdoms at once, land protection and `/k home` across regions worked. Turrets, invasions and structures untested. It does not start on plain Paper 26.4.1. |
-| LibsDisguises | 26.12.15 | 26.4.1 | Its own | Build 1858, free and premium, and free build 1860. Another player saw the disguise, and clearing it worked. Self-view after long teleports untested. |
+| LibsDisguises | 26.12.15 | 26.4, 26.4.1 | Its own | Build 1858, free and premium, and free build 1860. Another player saw the disguise, and clearing it worked. Self-view after long teleports untested. |
 | LifeStealZ | 2.21.1 | 26.4.1 | Sugarcane | Withdrawing and using hearts, dying to a player, `/hearts` and saved data worked. Only melee kills in one region were tested. |
 | LiteBans | 2.19.0 | 26.4.1 | Its own | With its H2 library already downloaded. Kicks, temporary bans, refused logins and unbans worked. Proxies, natural expiry and external databases untested. |
 | LPC | 3.7.2 | 26.4.1 | Sugarcane | Unsigned chat between regions, with colored LuckPerms 5.5.96 prefixes, arrived once for each player. |
