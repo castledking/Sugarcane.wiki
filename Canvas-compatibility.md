@@ -13,8 +13,12 @@ Canvas splits the server into regions that tick on different threads. A player, 
 | A command block, or an event about a block or chunk | The region that owns that location |
 | The console, RCON, plugin startup or a global event | The global region |
 | An asynchronous Bukkit task | A background thread |
+| The result of a background task that a player, entity, block or chunk started | The owner that started it. It is dropped if the player has left. |
+| A command that a plugin runs for the console or another player | The thread that owns that sender, about one tick later |
 
 Tasks a plugin starts with the Bukkit scheduler inherit the owner of the code that started them. This includes delayed and repeating tasks, nested commands, and commands that a command framework adds straight to the command map.
+
+Callbacks on a `CompletableFuture` keep the owner they were registered from.
 
 The global region does not own players, entities, inventories or chunks. Sugarcane therefore never sends unknown work there as a fallback.
 
@@ -22,9 +26,12 @@ The global region does not own players, entities, inventories or chunks. Sugarca
 
 | Work | Why |
 | --- | --- |
-| A background task that asks for a main-thread task | The server no longer knows whose data the result is about |
+| A main-thread task from background work that started at startup, from the console or from a global timer | Nothing says which player or region the result is about |
+| A main-thread task from an asynchronous event (except an immediate reply to a chat message), a repeating background timer or a plugin's own thread | The same |
 | `callSyncMethod` | It waits for another thread, which can lock up a region |
 | Touching a player, entity or block in another region | Another thread is using it |
+
+A plugin that uses one long-lived background worker for everyone can still fail. Each result goes to whoever started the worker, and the server refuses access to anyone else from there.
 
 A few exact plugin builds have been reviewed and get extra support for one of these cases. Sugarcane recognizes them by the contents of the jar and turns the support on by itself. An edited or different version does not get it.
 

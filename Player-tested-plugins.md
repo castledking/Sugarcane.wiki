@@ -1,14 +1,13 @@
 # Player-tested plugins
 
-These 76 plugins were used by real client connections on Sugarcane's Canvas branch. Each result covers only the version, Minecraft version and features listed. A plugin that is not listed has not had this kind of test, which does not mean it fails.
+These 78 plugins were used by real client connections on Sugarcane's Canvas branch. Each result covers only the version, Minecraft version and features listed. A plugin that is not listed has not had this kind of test, which does not mean it fails.
 
 Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.4.1`. No download has been published for them yet.
 
 ## Known problems
 
-- **Do not use BattlePass 1.3.0 (ResistanceCore).** Players can claim the same reward again and again, also after a restart.
-- **`Bukkit.broadcast` and `broadcastMessage` reach only the console.** Plugins that announce things this way seem silent to players.
-- **CombatLog 1.21**: the logout command is refused, and its logout message reaches only the console. Combat tags, timers and the logout kill work.
+- **Do not use BattlePass 1.3.0 (ResistanceCore) on builds from before 24 December 2026**, up to commit `a8b462c861`. Players can claim the same reward again and again there. It is fixed in the source.
+- On those same builds, `Bukkit.broadcast` reaches only the console, and the logout command of CombatLog 1.21 is refused.
 - **PlayerAuctions 3.1.0 (MinekartaStudio)** does not start on 26.4.1, on Paper either.
 - **BetterTeams and Multiverse-Core** were not tested again after the newest changes. Problems caused by those changes are not ruled out.
 
@@ -23,6 +22,7 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | AuraSkills | 2.4.2 | 26.3, 26.4, 26.4.1 | Its own | Two players opened the full /skills menu many times on every version. Needs the [`bridge.auraskills-fill` setting](https://github.com/castledking/Sugarcane/blob/canvas/26.4.1/dev/compat/README.md). NBT features untested. |
 | AuthMe | 6.0.1-b2770 | 26.4.1 | Its own | Registering, logging in again, logging out and restrictions on guests worked. Local database only. GeoIP and premium logins untested. |
 | Badwords | 1.0 | 26.4.1 | Sugarcane | The build by GFelberg. A blocked word never reached the other player and ordinary chat did. An added word survived a restart. |
+| BattlePass | 1.3.0 | 26.4.1 | Sugarcane | The build by ResistanceCore. Two players each got a reward once, with its console command, and it stayed claimed after a restart. See the known problem above for older builds. |
 | BestTools | 2.3.0 | 26.4.1 | Sugarcane | Built from the public source. Tool selection, refills and saved toggles worked. Turn its update check off, because it is refused. The published jar is untested. |
 | BetonQuest | 3.4.0-DEV-59 | 26.4, 26.4.1 | Sugarcane | Two players finished a quest on opposite sides of a restart and were rewarded once. Links to other plugins untested. |
 | BetterRTP | 3.4.2-1 | 26.4 | Sugarcane | Two operators used `/betterrtp:rtp` across regions. Two players can be given the same queued destination. Paid use untested. Version 3.6.13 does not work. |
@@ -32,6 +32,7 @@ Last updated 24 December 2026. The 26.4.1 fixes are in the source of `canvas/26.
 | ChatControl | 5.9.6 | 26.4.1 | Sugarcane | The free 5.9.6 with ProtocolLib 5.5.0-SNAPSHOT. Formatting, duplicate refusal and the movement check worked for unsigned chat. 12.3.0 does not work. |
 | Codex | 2.13.2 | 26.4 | Sugarcane | This exact build only. History menus, unlocks, the shipped 50 XP reward and a restart worked. Custom commands untested. |
 | CoinsEngine | 2.7.0 | 26.4.1 | Sugarcane | Payments and saved balances worked for two ordinary players, and an overdraft was refused. Tested with nightcore 2.15.1 and VaultUnlocked 2.21.0. |
+| CombatLog | 1.21 | 26.4.1 | Sugarcane | The build by Nikey. Combat tags, timers, the logout command, its broadcast and the logout kill worked. A timer followed its player into another region. |
 | CombatLogX | 11.7.0.0.1357 | 26.4.1 | Its own | Both players saw combat timers end. Quitting while tagged killed the player once, and quitting afterwards was safe. Expansions untested. |
 | DecentHolograms | 2.10.1 | 26.4.1 | Sugarcane | This exact build only. Two players saw the text, lost it at range and could click it. NBT features unavailable. The separate 2.10.3 snapshot supports Folia itself. |
 | DeluxeMenus | 1.14.1-Release | 26.4, 26.4.1 | Sugarcane | This exact build only. Two players tested denied access, navigation, live placeholders, refresh, closing and reopening. Paid actions untested. |
